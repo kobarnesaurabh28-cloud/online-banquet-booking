@@ -1,0 +1,15 @@
+{% extends "booking/base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+{% if manage %}<form class="filters"><input name="q" value="{{ request.GET.q }}" placeholder="Search customer or event">
+<select name="status"><option value="">All statuses</option>{% for v, l in statuses %}<option value="{{ v }}" {% if request.GET.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<button>Search</button></form>{% endif %}
+<div class="scroll"><table><tr><th>ID</th>{% if manage %}<th>Customer</th>{% endif %}<th>Event</th><th>Date and slot</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+{% for b in bookings %}<tr><td>#{{ b.pk }}</td>
+{% if manage %}<td>{{ b.customer.first_name|default:b.customer.username }}<br>{{ b.customer.profile.phone }}<br>{{ b.customer.email }}</td>{% endif %}
+<td><strong>{{ b.event_type.name }}</strong>, {{ b.guests }} guests<br>{{ b.services.all|join:", " }}{% if b.notes %}<br>Notes: {{ b.notes }}{% endif %}</td>
+<td>{{ b.event_date|date:"d M Y" }}<br>{{ b.get_slot_display }}</td><td>₹{{ b.total }}</td>
+<td><span class="badge {{ b.status }}">{{ b.get_status_display }}</span></td>
+<td>{% if manage %}{% for v, l in b.next_statuses %}<form method="post" action="{% url 'set_status' b.pk %}">{% csrf_token %}<button name="status" value="{{ v }}">Mark {{ l|lower }}</button></form>{% endfor %}
+{% elif b.status == "pending" or b.status == "approved" %}<form method="post" action="{% url 'cancel' b.pk %}">{% csrf_token %}<button>Cancel booking</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">No bookings found.</td></tr>{% endfor %}</table></div>
+{% endblock %}

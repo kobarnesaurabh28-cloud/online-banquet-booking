@@ -1,0 +1,6 @@
+{% extends "booking/base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="panel">{% csrf_token %}
+{% if forms %}{% for f in forms %}{{ f.as_p }}{% endfor %}{% else %}{{ form.as_p }}{% endif %}
+<button>{{ button }}</button></form>
+{% endblock %}

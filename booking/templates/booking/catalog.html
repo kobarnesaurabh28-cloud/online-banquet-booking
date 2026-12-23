@@ -1,0 +1,6 @@
+{% extends "booking/base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+{% for i in items %}<article>{{ i }}{% if not i.is_active %}, hidden{% endif %} <a href="{% url 'catalog_edit' kind i.pk %}">Edit</a></article>{% endfor %}
+<h2>{% if editing %}Edit {{ editing.name }}{% else %}Add new{% endif %}</h2>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Save</button></form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}{% block content %}{% load static %}<div><img src={% static 'booking/wedding.jpg' %} alt=wedding style=width:32%;height:180px;object-fit:cover;margin:0.5%><img src={% static 'booking/birthday.jpg' %} alt=birthday style=width:32%;height:180px;object-fit:cover;margin:0.5%><img src={% static 'booking/corporate.jpg' %} alt=corporate style=width:32%;height:180px;object-fit:cover;margin:0.5%></div>
+<h1>Book the hall for the day your family will remember</h1>
+<p><a class="btn" href="{% url 'book' %}">Request a booking</a></p>
+<h2>Events we host</h2>
+{% for e in events %}<article><strong>{{ e.name }}</strong>, from ₹{{ e.price }}<br>{{ e.description }}</article>{% empty %}<p>Event types will appear here soon.</p>{% endfor %}
+<h2>Add-on services</h2>
+{% for s in services %}<article><strong>{{ s.name }}</strong>, ₹{{ s.price }}<br>{{ s.description }}</article>{% empty %}<p>Services will appear here soon.</p>{% endfor %}
+{% endblock %}

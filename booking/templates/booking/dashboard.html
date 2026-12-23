@@ -1,0 +1,41 @@
+{% extends "booking/base.html" %}{% block content %}
+<style>
+.top{background:linear-gradient(120deg,#24234f,#6b1a55);color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{margin:0}.top p{margin:0;opacity:.85}
+.top .btn{background:#f2b632;color:#1d2140;font-weight:600}
+.cards .card{border-top:4px solid #a3195b;box-shadow:0 6px 18px #1d214012}
+.cards .card:nth-child(2){border-top-color:#f2b632}
+.cards .card:nth-child(3){border-top-color:#238a55}
+.cards .card:nth-child(4){border-top-color:#3b5bcc}
+</style>
+
+<div class="top">
+<div><h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+<p>{% if user.is_staff %}Here is how your banquet hall is doing.{% else %}Here are your event bookings.{% endif %}</p></div>
+{% if user.is_staff %}<a class="btn" href="{% url 'manage_bookings' %}">Review requests</a>
+{% else %}<a class="btn" href="{% url 'book' %}">New booking</a>{% endif %}
+</div>
+
+<div class="cards">
+<div class="card">Total bookings<b>{{ stats.booking_count }}</b></div>
+<div class="card">Awaiting approval<b>{{ stats.pending }}</b></div>
+<div class="card">Approved<b>{{ stats.approved }}</b></div>
+<div class="card">{% if user.is_staff %}Confirmed revenue{% else %}Confirmed value{% endif %}<b>₹{{ stats.value|default:0 }}</b></div>
+</div>
+
+<div class="cols">
+<section class="panel"><h2>Upcoming events</h2>
+{% for b in upcoming %}<p><strong>{{ b.event_date|date:"d M Y" }}</strong>, {{ b.get_slot_display }}<br>{{ b.event_type.name }}, {{ b.guests }} guests</p>
+{% empty %}<p>No approved events coming up.</p>{% endfor %}</section>
+<section class="panel"><h2>Bookings by event type</h2>
+{% for r in by_event %}<p>{{ r.event_type__name }} ({{ r.n }})</p><div class="bar" style="width:{{ r.width }}%"></div>
+{% empty %}<p>No bookings yet.</p>{% endfor %}</section>
+</div>
+
+<h2>Recent requests</h2>
+<div class="scroll"><table>
+<tr><th>ID</th><th>Customer</th><th>Event</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+{% for b in recent %}<tr><td>#{{ b.pk }}</td><td>{{ b.customer.first_name|default:b.customer.username }}</td><td>{{ b.event_type.name }}</td><td>{{ b.event_date|date:"d M Y" }}</td><td>₹{{ b.total }}</td><td><span class="badge {{ b.status }}">{{ b.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="6">No requests yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

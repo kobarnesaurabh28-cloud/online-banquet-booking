@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | Utsav Banquets</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;font:16px/1.6 Mukta,sans-serif;color:#1d2140}
+h1,h2{font-family:Marcellus,serif;font-weight:400;margin:0 0 10px}
+.hero{background:linear-gradient(150deg,#24234f,#6b1a55);color:#fff;padding:8%;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:44px;color:#f2b632}
+.side{display:grid;place-items:center;padding:24px;background:#f5f6fa}
+form{width:100%;max-width:380px;background:#fff;padding:34px;border-radius:14px;box-shadow:0 12px 40px #1d214022}
+label{display:block;font-weight:600;margin-top:14px}
+input{width:100%;padding:11px;border:1px solid #c5c8d8;border-radius:8px;font:inherit}
+button{width:100%;margin-top:22px;padding:12px;border:0;border-radius:8px;background:#a3195b;color:#fff;font:600 16px Mukta,sans-serif;cursor:pointer}
+a{color:#a3195b}.error{background:#fbdada;padding:8px 12px;border-radius:8px}
+@media(max-width:750px){body{display:block}}
+{% load static %}.hero{background:linear-gradient(150deg,#24234fdd,#6b1a55bb),url({% static 'booking/hall.jpg' %}) center/cover}</style></head><body>
+<div class="hero"><h1>Utsav Banquets</h1><p>Book your hall, choose services and track your event in one place.</p></div>
+<div class="side"><form method="post">{% csrf_token %}
+<h2>Welcome back</h2>
+{% if form.errors %}<p class="error">Wrong username or password. Please try again.</p>{% endif %}
+<label for="id_username">Username</label><input id="id_username" name="username" required autofocus>
+<label for="id_password">Password</label><input id="id_password" type="password" name="password" required>
+<input type="hidden" name="next" value="{{ next }}">
+<button>Log in</button>
+<p>New customer? <a href="{% url 'register' %}">Create an account</a></p>
+</form></div></body></html>
